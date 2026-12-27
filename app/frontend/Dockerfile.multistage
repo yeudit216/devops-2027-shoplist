@@ -1,0 +1,11 @@
+FROM build.js
+
+WORKDIR /app
+
+COPY app.js .
+COPY index.html .
+COPY style.css .
+COPY app.js .
+
+RUN Node
+

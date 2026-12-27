@@ -1,16 +1,11 @@
-FROM python:3.11-slim
+FROM node:20-alpine
 
+WORKDIR /app
 
+COPY package.json .
+COPY server.js .
 
-WORKDIR /APP
+EXPOSE 3000
 
-COPY requirements.txt .
-
-RUN pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org --no-cache-dir -r requirements.txt
-
-COPY app.py .
-
-EXPOSE 5000
-
-CMD ["python","app.py"]
+CMD ["node", "server.js"]
 
